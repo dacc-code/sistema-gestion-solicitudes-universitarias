@@ -1,0 +1,2 @@
+npm notice run sistema-gestion-solicitudes-universitarias@1.0.0 npx
+npm notice run 'tsc' --noEmit

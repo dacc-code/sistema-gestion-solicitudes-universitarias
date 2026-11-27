@@ -1,0 +1,148 @@
+// Modelo relacional del sistema. SQLite no soporta enums nativos en Prisma:
+// los valores controlados (rol, estado, prioridad, tipo) se validan en la capa
+// de dominio con Zod y se almacenan como texto.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Role {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  users       Usuario[]
+  createdAt   DateTime @default(now())
+
+  @@map("roles")
+}
+
+model Usuario {
+  id             String   @id @default(cuid())
+  nombre         String
+  apellido       String
+  email          String   @unique
+  passwordHash   String
+  activo         Boolean  @default(true)
+  roleId         String
+  role           Role     @relation(fields: [roleId], references: [id])
+  solicitudes    Solicitud[]      @relation("Solicitante")
+  asignaciones   Asignacion[]     @relation("Funcionario")
+  asignadasPor   Asignacion[]     @relation("AsignadoPor")
+  historiales    HistorialSolicitud[] @relation("UsuarioHistorial")
+  observaciones  Observacion[]
+  notificaciones Notificacion[]
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([roleId])
+  @@index([activo])
+  @@map("usuarios")
+}
+
+model Categoria {
+  id          String       @id @default(cuid())
+  nombre      String       @unique
+  descripcion String?
+  activa      Boolean      @default(true)
+  solicitudes Solicitud[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([activa])
+  @@map("categorias")
+}
+
+model Solicitud {
+  id             String               @id @default(cuid())
+  codigo         String               @unique
+  fechaRegistro  DateTime             @default(now())
+  descripcion    String
+  prioridad      String               @default("MEDIA")
+  estado         String               @default("REGISTRADA")
+  solucion       String?
+  solicitanteId  String
+  solicitante    Usuario              @relation("Solicitante", fields: [solicitanteId], references: [id])
+  categoriaId    String
+  categoria      Categoria            @relation(fields: [categoriaId], references: [id])
+  asignaciones   Asignacion[]
+  historial      HistorialSolicitud[]
+  observaciones  Observacion[]
+  notificaciones Notificacion[]
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+
+  @@index([estado])
+  @@index([categoriaId])
+  @@index([solicitanteId])
+  @@index([fechaRegistro])
+  @@index([prioridad])
+  @@map("solicitudes")
+}
+
+model Asignacion {
+  id             String    @id @default(cuid())
+  solicitudId    String
+  solicitud      Solicitud @relation(fields: [solicitudId], references: [id], onDelete: Cascade)
+  funcionarioId  String
+  funcionario    Usuario   @relation("Funcionario", fields: [funcionarioId], references: [id])
+  asignadoPorId  String
+  asignadoPor    Usuario   @relation("AsignadoPor", fields: [asignadoPorId], references: [id])
+  fechaAsignacion DateTime  @default(now())
+  activa         Boolean   @default(true)
+  motivo         String?
+
+  @@index([solicitudId, activa])
+  @@index([funcionarioId])
+  @@map("asignaciones")
+}
+
+model HistorialSolicitud {
+  id             String    @id @default(cuid())
+  solicitudId    String
+  solicitud      Solicitud @relation(fields: [solicitudId], references: [id], onDelete: Cascade)
+  estadoAnterior String?
+  estadoNuevo    String
+  fecha          DateTime  @default(now())
+  usuarioId      String
+  usuario        Usuario   @relation("UsuarioHistorial", fields: [usuarioId], references: [id])
+  observacion    String?
+
+  @@index([solicitudId, fecha])
+  @@map("historial_solicitudes")
+}
+
+model Observacion {
+  id           String    @id @default(cuid())
+  solicitudId  String
+  solicitud    Solicitud @relation(fields: [solicitudId], references: [id], onDelete: Cascade)
+  usuarioId    String
+  usuario      Usuario   @relation(fields: [usuarioId], references: [id])
+  contenido    String
+  tipo         String    @default("OBSERVACION")
+  fecha        DateTime  @default(now())
+
+  @@index([solicitudId, fecha])
+  @@map("observaciones")
+}
+
+model Notificacion {
+  id           String     @id @default(cuid())
+  usuarioId    String
+  usuario      Usuario    @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  solicitudId  String?
+  solicitud    Solicitud? @relation(fields: [solicitudId], references: [id], onDelete: SetNull)
+  titulo       String
+  mensaje      String
+  tipo         String
+  leida        Boolean    @default(false)
+  fecha        DateTime   @default(now())
+
+  @@index([usuarioId, leida])
+  @@index([solicitudId])
+  @@map("notificaciones")
+}

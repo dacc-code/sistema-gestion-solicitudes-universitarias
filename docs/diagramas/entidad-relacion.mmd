@@ -1,0 +1,88 @@
+# Modelo entidad-relación
+
+```mermaid
+erDiagram
+    ROLES ||--o{ USUARIOS : "clasifica"
+    USUARIOS ||--o{ SOLICITUDES : "solicita"
+    USUARIOS ||--o{ ASIGNACIONES : "atiende"
+    USUARIOS ||--o{ ASIGNACIONES : "asigna"
+    USUARIOS ||--o{ HISTORIAL_SOLICITUDES : "registra"
+    USUARIOS ||--o{ OBSERVACIONES : "escribe"
+    USUARIOS ||--o{ NOTIFICACIONES : "recibe"
+    CATEGORIAS ||--o{ SOLICITUDES : "clasifica"
+    SOLICITUDES ||--o{ ASIGNACIONES : "tiene (1 activa)"
+    SOLICITUDES ||--o{ HISTORIAL_SOLICITUDES : "conserva"
+    SOLICITUDES ||--o{ OBSERVACIONES : "contiene"
+    SOLICITUDES ||--o{ NOTIFICACIONES : "genera"
+
+    ROLES {
+        string id PK
+        string name UK
+        string description
+        datetime createdAt
+    }
+    USUARIOS {
+        string id PK
+        string nombre
+        string apellido
+        string email UK
+        string passwordHash
+        boolean activo
+        string roleId FK
+    }
+    CATEGORIAS {
+        string id PK
+        string nombre UK
+        string descripcion
+        boolean activa
+    }
+    SOLICITUDES {
+        string id PK
+        string codigo UK
+        datetime fechaRegistro
+        string descripcion
+        string prioridad
+        string estado
+        string solucion
+        string solicitanteId FK
+        string categoriaId FK
+    }
+    ASIGNACIONES {
+        string id PK
+        string solicitudId FK
+        string funcionarioId FK
+        string asignadoPorId FK
+        datetime fechaAsignacion
+        boolean activa
+        string motivo
+    }
+    HISTORIAL_SOLICITUDES {
+        string id PK
+        string solicitudId FK
+        string estadoAnterior
+        string estadoNuevo
+        datetime fecha
+        string usuarioId FK
+        string observacion
+    }
+    OBSERVACIONES {
+        string id PK
+        string solicitudId FK
+        string usuarioId FK
+        string contenido
+        string tipo
+        datetime fecha
+    }
+    NOTIFICACIONES {
+        string id PK
+        string usuarioId FK
+        string solicitudId FK
+        string titulo
+        string mensaje
+        string tipo
+        boolean leida
+        datetime fecha
+    }
+```
+
+Índices implementados en `prisma/schema.prisma`: `usuarios(roleId, activo)`, `solicitudes(estado, categoriaId, solicitanteId, fechaRegistro, prioridad)`, `asignaciones(solicitudId, activa)` y `(funcionarioId)`, `historial(solicitudId, fecha)`, `observaciones(solicitudId, fecha)`, `notificaciones(usuarioId, leida)` y `(solicitudId)`.

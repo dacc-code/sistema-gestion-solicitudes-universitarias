@@ -1,0 +1,119 @@
+# Diagrama de clases del modelo orientado a objetos
+
+```mermaid
+classDiagram
+    class Usuario {
+        +String id
+        +String nombre
+        +String apellido
+        +String email
+        +String passwordHash
+        +Boolean activo
+        +String roleId
+        +hashPassword(password) String
+        +verifyPassword(password, hash) Boolean
+        +tienePermiso(permiso) Boolean
+    }
+    class Rol {
+        +String id
+        +String name
+        +String description
+        +usuarios() List~Usuario~
+    }
+    class Categoria {
+        +String id
+        +String nombre
+        +String descripcion
+        +Boolean activa
+        +activar() void
+        +desactivar() void
+    }
+    class Solicitud {
+        +String id
+        +String codigo
+        +DateTime fechaRegistro
+        +String descripcion
+        +String prioridad
+        +String estado
+        +String solucion
+        +String solicitanteId
+        +String categoriaId
+        +crear(actor, datos) Solicitud
+        +asignar(actor, funcionarioId) void
+        +cambiarEstado(actor, estado, motivo) void
+        +agregarObservacion(actor, texto, tipo) void
+        +historial() List~HistorialSolicitud~
+        +responsableActual() Usuario
+    }
+    class Asignacion {
+        +String id
+        +String solicitudId
+        +String funcionarioId
+        +String asignadoPorId
+        +DateTime fechaAsignacion
+        +Boolean activa
+        +String motivo
+        +desactivar() void
+    }
+    class HistorialSolicitud {
+        +String id
+        +String solicitudId
+        +String estadoAnterior
+        +String estadoNuevo
+        +DateTime fecha
+        +String usuarioId
+        +String observacion
+        +registrar(actor, anterior, nuevo, motivo) HistorialSolicitud
+    }
+    class Observacion {
+        +String id
+        +String solicitudId
+        +String usuarioId
+        +String contenido
+        +String tipo
+        +DateTime fecha
+        +esSolucion() Boolean
+    }
+    class Notificacion {
+        +String id
+        +String usuarioId
+        +String solicitudId
+        +String titulo
+        +String mensaje
+        +String tipo
+        +Boolean leida
+        +DateTime fecha
+        +marcarLeida() void
+    }
+    class MaquinaEstados {
+        +TRANSICIONES Map
+        +validarTransicion(actor, solicitud, destino, motivo) Regla
+        +validarEscritura(estado, accion) void
+    }
+    class ServicioSolicitudes {
+        +crearSolicitud(actor, datos) SolicitudDTO
+        +listarSolicitudes(actor, filtros) Page
+        +obtenerSolicitud(actor, id) SolicitudDTO
+        +asignarSolicitud(actor, id, datos) SolicitudDTO
+        +cambiarEstado(actor, id, datos) SolicitudDTO
+        +agregarObservacion(actor, id, datos) SolicitudDTO
+    }
+
+    Rol "1" -- "0..*" Usuario : clasifica
+    Usuario "1" -- "0..*" Solicitud : solicita (Solicitante)
+    Usuario "1" -- "0..*" Asignacion : atiende (Funcionario)
+    Usuario "1" -- "0..*" Asignacion : asigna (AsignadoPor)
+    Usuario "1" -- "0..*" HistorialSolicitud : registra
+    Usuario "1" -- "0..*" Observacion : escribe
+    Usuario "1" -- "0..*" Notificacion : recibe
+    Categoria "1" -- "0..*" Solicitud : clasifica
+    Solicitud "1" -- "0..*" Asignacion : posee (1 activa máximo)
+    Solicitud "1" -- "0..*" HistorialSolicitud : conserva
+    Solicitud "1" -- "0..*" Observacion : contiene
+    Solicitud "1" -- "0..*" Notificacion : genera
+    ServicioSolicitudes ..> MaquinaEstados : valida
+    ServicioSolicitudes ..> Solicitud : opera
+    ServicioSolicitudes ..> Notificacion : crea
+```
+
+Las operaciones listadas en las clases de entidad se materializan en la capa de servicios (`src/modules/*/service.ts`), siguiendo el patrón Repository/Service: las entidades Prisma son la estructura persistente y los servicios concentran las reglas de negocio.

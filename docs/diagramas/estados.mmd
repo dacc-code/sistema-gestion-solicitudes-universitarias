@@ -1,0 +1,27 @@
+# Diagrama de estados del ciclo de vida
+
+```mermaid
+stateDiagram-v2
+    [*] --> REGISTRADA : RF04 usuario autenticado + categoría válida
+    REGISTRADA --> ASIGNADA : ADMIN/SUPERVISOR + responsable activo
+    REGISTRADA --> RECHAZADA : ADMIN/SUPERVISOR + motivo
+    ASIGNADA --> EN_PROCESO : responsable asignado / ADMIN / SUPERVISOR
+    ASIGNADA --> RECHAZADA : ADMIN/SUPERVISOR + motivo
+    EN_PROCESO --> RESUELTA : solución u observación final obligatoria
+    EN_PROCESO --> RECHAZADA : ADMIN/SUPERVISOR + motivo
+    RESUELTA --> CERRADA : ADMIN/SUPERVISOR/responsable
+    CERRADA --> REABIERTA : solo ADMINISTRADOR
+    RECHAZADA --> REABIERTA : solo ADMINISTRADOR
+    REABIERTA --> ASIGNADA : ADMIN/SUPERVISOR + nuevo responsable
+
+    note right of CERRADA
+        Estado terminal: bloquea observaciones,
+        asignaciones y cambios. Solo ADMIN puede reabrir.
+    end note
+    note right of RESUELTA
+        Requiere solucion registrada
+        (campo solucion u observacion tipo SOLUCION).
+    end note
+```
+
+Toda transición crea un registro en `HistorialSolicitud` con estado anterior, estado nuevo, fecha, usuario y motivo. La máquina de estados se implementa en `src/modules/solicitudes/estados.ts`.

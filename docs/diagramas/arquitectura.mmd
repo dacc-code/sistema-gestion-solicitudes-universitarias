@@ -1,0 +1,48 @@
+# Arquitectura y componentes
+
+```mermaid
+flowchart TB
+    NAV[Navegador: App Router + React 19 + Tailwind CSS]
+    subgraph Next["Capa de presentación (Next.js, src/app)"]
+        D[Dashboard por rol]
+        L[Listados con filtros y paginación]
+        F[Formularios de solicitudes y catálogos]
+        R[Reportes con Recharts]
+        N[Centro de notificaciones]
+    end
+    subgraph API["Capa HTTP (src/app/api)"]
+        AUTH[/api/auth/]
+        SOL[/api/solicitudes/]
+        CAT[/api/categorias/]
+        USR[/api/usuarios/]
+        NOT[/api/notificaciones/]
+        REP[/api/reportes/]
+    end
+    subgraph DOM["Capa de dominio (src/modules, src/lib)"]
+        SVC[Servicios por módulo]
+        MAQ[Máquina de estados]
+        RBAC[Matriz de permisos]
+        VAL[Esquemas Zod]
+        SES[Sesión firmada HS256 + bcrypt]
+    end
+    DB[(SQLite / Prisma ORM)]
+
+    NAV --> Next
+    D --> SVC
+    L --> SVC
+    F --> API
+    R --> SVC
+    N --> API
+    AUTH --> SES
+    SOL --> VAL --> SVC
+    CAT --> VAL --> SVC
+    USR --> VAL --> SVC
+    NOT --> SVC
+    REP --> SVC
+    SVC --> MAQ
+    SVC --> RBAC
+    SVC --> DB
+    SES --> DB
+```
+
+Componentes desplegados: una única aplicación Next.js (servidor + cliente) y un archivo SQLite local. No hay dependencias de servicios externos de pago. En producción se recomienda sustituir SQLite por PostgreSQL cambiando el proveedor de Prisma y la variable `DATABASE_URL`, sin modificar los servicios de dominio.

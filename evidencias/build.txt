@@ -1,0 +1,70 @@
+npm notice run sistema-gestion-solicitudes-universitarias@1.0.0 build
+npm notice run prisma generate && next build
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to ./node_modules/@prisma/client in 479ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+
+   ▲ Next.js 15.5.29
+   - Environments: .env
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 9.1s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/20) ...
+   Generating static pages (5/20) 
+   Generating static pages (10/20) 
+   Generating static pages (15/20) 
+ ✓ Generating static pages (20/20)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ƒ /                                      173 B         103 kB
+├ ○ /_not-found                             1 kB         104 kB
+├ ƒ /api/auth/login                        173 B         103 kB
+├ ƒ /api/auth/logout                       173 B         103 kB
+├ ƒ /api/auth/me                           173 B         103 kB
+├ ƒ /api/auth/registro                     173 B         103 kB
+├ ƒ /api/categorias                        173 B         103 kB
+├ ƒ /api/categorias/[id]                   173 B         103 kB
+├ ƒ /api/notificaciones                    173 B         103 kB
+├ ƒ /api/notificaciones/[id]               173 B         103 kB
+├ ƒ /api/notificaciones/leer-todas         173 B         103 kB
+├ ƒ /api/reportes/resumen                  173 B         103 kB
+├ ƒ /api/roles                             173 B         103 kB
+├ ƒ /api/solicitudes                       173 B         103 kB
+├ ƒ /api/solicitudes/[id]                  173 B         103 kB
+├ ƒ /api/solicitudes/[id]/asignacion       173 B         103 kB
+├ ƒ /api/solicitudes/[id]/observaciones    173 B         103 kB
+├ ƒ /api/solicitudes/[id]/transiciones     173 B         103 kB
+├ ƒ /api/usuarios                          173 B         103 kB
+├ ƒ /api/usuarios/[id]                     173 B         103 kB
+├ ƒ /categorias                          3.74 kB         113 kB
+├ ƒ /dashboard                             164 B         106 kB
+├ ○ /login                                2.4 kB         115 kB
+├ ƒ /notificaciones                      3.15 kB         113 kB
+├ ƒ /perfil                                173 B         103 kB
+├ ○ /registro                            2.17 kB         115 kB
+├ ƒ /reportes                             114 kB         227 kB
+├ ƒ /solicitudes                         2.64 kB         116 kB
+├ ƒ /solicitudes/[id]                    3.02 kB         116 kB
+├ ƒ /solicitudes/nueva                   2.94 kB         116 kB
+└ ƒ /usuarios                            4.16 kB         114 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/255-d1a5c4d6b601e986.js       46.3 kB
+  ├ chunks/4bd1b696-409494caf8c83275.js  54.2 kB
+  └ other shared chunks (total)          1.97 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

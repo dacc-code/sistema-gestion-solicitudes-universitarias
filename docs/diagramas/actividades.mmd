@@ -1,0 +1,26 @@
+# Diagrama de actividades: registro, asignación y atención
+
+```mermaid
+flowchart TD
+    A[Estudiante autenticado] --> B[Selecciona categoría activa, prioridad y descripción]
+    B --> C{Validación Zod en cliente y servidor}
+    C -- No --> D[Error 400: campos obligatorios]
+    C -- Sí --> E[Crear solicitud: código SOL-AÑO-NNNN, estado REGISTRADA]
+    E --> F[Historial: REGISTRADA + usuario + fecha]
+    F --> G[Notificación interna a administradores y supervisor]
+    G --> H{Administrador o supervisor asigna responsable}
+    H -- No --> I[Solicitud pendiente de asignación]
+    H -- Sí --> J[Desactivar asignación anterior y crear nueva]
+    J --> K[Notificación al funcionario y al solicitante]
+    K --> L[Transición a ASIGNADA con motivo]
+    L --> M[Funcionario asignado registra avance]
+    M --> N[Transición a EN_PROCESO]
+    N --> O[Registrar solución u observación final]
+    O --> P[Transición a RESUELTA]
+    P --> Q[Administrador, supervisor o responsable cierra]
+    Q --> R[Transición a CERRADA: estado terminal]
+    R --> S{Nueva evidencia?}
+    S -- Sí, ADMIN --> T[Reapertura autorizada: REABIERTA]
+    T --> H
+    S -- No --> U[Fin del proceso]
+```

@@ -1,0 +1,58 @@
+# Diagrama de casos de uso
+
+```mermaid
+graph LR
+    Est[(Estudiante)]
+    Fun[(Funcionario)]
+    Sup[(Supervisor)]
+    Adm[(Administrador)]
+
+    UC01(Iniciar sesión)
+    UC02(Registrar solicitud)
+    UC03(Consultar mis solicitudes)
+    UC04(Consultar asignadas)
+    UC05(Asignar / reasignar responsable)
+    UC06(Registrar observación o solución)
+    UC07(Actualizar estado)
+    UC08(Consultar historial)
+    UC09(Recibir notificaciones internas)
+    UC10(Consultar reportes e indicadores)
+    UC11(Gestionar usuarios y roles)
+    UC12(Gestionar categorías)
+    UC13(Reabrir solicitud cerrada)
+
+    Est --> UC01
+    Est --> UC02
+    Est --> UC03
+    Est --> UC06
+    Est --> UC08
+    Est --> UC09
+    Fun --> UC01
+    Fun --> UC04
+    Fun --> UC06
+    Fun --> UC07
+    Fun --> UC08
+    Fun --> UC09
+    Sup --> UC01
+    Sup --> UC05
+    Sup --> UC07
+    Sup --> UC08
+    Sup --> UC10
+    Sup --> UC09
+    Adm --> UC01
+    Adm --> UC02
+    Adm --> UC03
+    Adm --> UC05
+    Adm --> UC06
+    Adm --> UC07
+    Adm --> UC08
+    Adm --> UC09
+    Adm --> UC10
+    Adm --> UC11
+    Adm --> UC12
+    Adm --> UC13
+
+    UC05 --> UC09
+    UC07 --> UC09
+    UC02 --> UC09
+```
