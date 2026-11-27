@@ -642,7 +642,9 @@ La arquitectura definitiva es la descrita en la Entrega 3. Tecnologías: Next.js
 
 ## 5.4 Repositorio y manual breve de instalación o uso
 
-**Repositorio:** https://github.com/dacc-code/sistema-gestion-solicitudes-universitarias.
+**Repositorio:** https://github.com/dacc-code/sistema-gestion-solicitudes-universitarias (público, rama `main`).
+
+**Commit de entrega:** `2ec8885a1c78e2e11896f69569df1284c42000a4` — mensaje: `feat: sistema de gestion de solicitudes universitarias`.
 
 **Instalación:**
 
@@ -665,7 +667,7 @@ npm run dev
 | Funcionario | funcionario@demo.edu | Funcionario123! |
 | Supervisor | supervisor@demo.edu | Supervisor123! |
 
-**Despliegue:** aplicaciones desplegadas en Vercel con `vercel --prod --yes` en https://sistema-gestion-solicitudes-univers.vercel.app, con base SQLite efímera en `/tmp` y protección de despliegue activa.
+**Despliegue:** https://sistema-gestion-solicitudes-univers.vercel.app (Vercel CLI, `vercel --prod --yes`), con base SQLite efímera en `/tmp` y protección de despliegue activa.
 
 ---
 
