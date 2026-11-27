@@ -1,13 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { errorResponse, leerBody } from "@/lib/api";
-import {
-  createSessionToken,
-  setSessionCookie,
-  verifyPassword,
-} from "@/lib/auth";
-import { prisma } from "@/lib/db";
+import { getCurrentUser } from "@/lib/auth";
 import { unauthorized } from "@/lib/errors";
+import { createClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
 
@@ -19,28 +15,12 @@ const loginSchema = z.object({
 export async function POST(request: Request) {
   try {
     const d = loginSchema.parse(await leerBody(request));
-    const user = await prisma.usuario.findUnique({
-      where: { email: d.email },
-      include: { role: true },
-    });
-    if (!user || !user.activo || !(await verifyPassword(d.password, user.passwordHash))) {
-      throw unauthorized("Correo o contraseña incorrectos");
-    }
-    const role = user.role.name as "ADMINISTRADOR" | "ESTUDIANTE" | "FUNCIONARIO" | "SUPERVISOR";
-    const token = await createSessionToken({ sub: user.id, role, email: user.email });
-    await setSessionCookie(token);
-    return NextResponse.json({
-      user: {
-        id: user.id,
-        nombre: user.nombre,
-        apellido: user.apellido,
-        email: user.email,
-        activo: user.activo,
-        role,
-        roleId: user.roleId,
-        createdAt: user.createdAt.toISOString(),
-      },
-    });
+    const supabase = await createClient();
+    const { error } = await supabase.auth.signInWithPassword(d);
+    if (error) throw unauthorized("Correo o contraseña incorrectos");
+    const user = await getCurrentUser();
+    if (!user) throw unauthorized("El usuario no está registrado en el sistema");
+    return NextResponse.json({ user });
   } catch (error) {
     return errorResponse(error);
   }

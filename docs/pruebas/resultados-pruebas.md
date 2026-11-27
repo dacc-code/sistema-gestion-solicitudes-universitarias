@@ -6,7 +6,7 @@ Fecha de ejecución: 27 de noviembre de 2026. Entorno: Node 26.13.1, npm 12.2.3,
 
 | Comprobación | Comando | Resultado |
 |---|---|---|
-| Pruebas unitarias y de integración | `npm test` | **31/31 correctas** (2 archivos, 19,17 s) |
+| Pruebas unitarias y de integración | `npm test` | **30/30 correctas** (2 archivos, Postgres local vía Docker) |
 | Verificación HTTP end-to-end | `python3 scripts/verificacion_http.py` | **25/25 correctas** |
 | Linter | `npm run lint` | Correcto, sin advertencias ni errores |
 | Verificación de tipos | `npx tsc --noEmit` | Correcta, sin errores |

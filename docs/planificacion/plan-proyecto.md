@@ -64,4 +64,4 @@ Todos los integrantes deben conocer el proyecto y participar en la sustentación
 | Complejidad de la máquina de estados | Media | Medio | Transiciones centralizadas y pruebas por regla de negocio |
 | Dependencia de servicios externos | Baja | Medio | Stack local; notificaciones internas antes que correo |
 | Integrantes con disponibilidad limitada | Media | Medio | Responsabilidades por módulo y entregables versionados en Git |
-| SQLite insuficiente para producción | Media | Medio | Documentar migración a PostgreSQL cambiando solo proveedor y `DATABASE_URL` |
+| Conectividad a PostgreSQL desde Vercel | Media | Medio | Documentar migración a PostgreSQL cambiando solo proveedor y `DATABASE_URL` |

@@ -3,40 +3,25 @@ npm notice run vitest run
 
  RUN  v3.2.4 /home/dickson/Documentos/Sistema-Gestion-Solicitudes-Universitarias
 
- ✓ tests/backend/solicitudes.test.ts (19 tests) 7521ms
-   ✓ Módulo de solicitudes y reglas de negocio > RF04: un estudiante autenticado registra una solicitud en estado REGISTRADA con código y fecha  363ms
-   ✓ Módulo de solicitudes y reglas de negocio > RN09: el funcionario solo consulta solicitudes asignadas  384ms
-   ✓ Módulo de solicitudes y reglas de negocio > RN04: solo administrador/supervisor asigna y reasigna responsables  375ms
-   ✓ Módulo de solicitudes y reglas de negocio > RN04b: no se puede asignar un usuario que no sea funcionario activo  348ms
-   ✓ Módulo de solicitudes y reglas de negocio > RN03/RN07: ASIGNADA requiere responsable previo y guarda historial con usuario y motivo  369ms
-   ✓ Módulo de solicitudes y reglas de negocio > RN03: no se permiten transiciones arbitrarias (REGISTRADA → RESUELTA)  310ms
-   ✓ Módulo de solicitudes y reglas de negocio > RN09b: un funcionario no asignado no puede transicionar  354ms
-   ✓ Módulo de solicitudes y reglas de negocio > RN05: RESUELTA exige solución o observación final  479ms
-   ✓ Módulo de solicitudes y reglas de negocio > RN05b: la solución puede enviarse junto con la transición  445ms
-   ✓ Módulo de solicitudes y reglas de negocio > RN06: una solicitud CERRADA no admite observaciones, asignaciones ni cambios  493ms
-   ✓ Módulo de solicitudes y reglas de negocio > RN06b: solo el administrador puede reabrir una solicitud cerrada  506ms
-   ✓ Módulo de solicitudes y reglas de negocio > RF08: observaciones y soluciones se conservan con autor y fecha  347ms
-   ✓ Módulo de solicitudes y reglas de negocio > RF10: se generan notificaciones internas en registro, asignación y cambio de estado  376ms
-   ✓ Módulo de solicitudes y reglas de negocio > RF11: filtros por estado, prioridad, categoría y texto funcionan sobre datos reales  354ms
-   ✓ Módulo de solicitudes y reglas de negocio > RF09: el historial es persistente y consultable con todos sus campos  387ms
-   ✓ Módulo de solicitudes y reglas de negocio > El supervisor tiene acceso global con permisos de gestión limitados  377ms
-   ✓ Módulo de solicitudes y reglas de negocio > Errores de negocio usan AppError con código estable  699ms
- ✓ tests/backend/auth-usuarios-reportes.test.ts (12 tests) 6611ms
-   ✓ Autenticación, RBAC y seguridad > RF01: las contraseñas se almacenan como hash y se verifican  951ms
-   ✓ Autenticación, RBAC y seguridad > RF01: el token de sesión está firmado y expira  673ms
-   ✓ Autenticación, RBAC y seguridad > RF01/RF02: la matriz de permisos separa los cuatro roles  567ms
-   ✓ Autenticación, RBAC y seguridad > RF02: solo el administrador gestiona usuarios  597ms
-   ✓ Autenticación, RBAC y seguridad > RF02: no se puede desactivar ni degradar al último administrador  564ms
-   ✓ Autenticación, RBAC y seguridad > RF02: valida correo duplicado y contraseña corta  370ms
-   ✓ Categorías > RF03: administrador crea, edita y lista categorías  406ms
-   ✓ Categorías > RF03: no se permite desactivar una categoría con solicitudes abiertas  430ms
-   ✓ Categorías > RF03: un no administrador no puede crear categorías  451ms
-   ✓ Reportes y notificaciones > RF11: el supervisor consulta indicadores reales  442ms
-   ✓ Reportes y notificaciones > RF11: un estudiante no puede consultar reportes  432ms
-   ✓ Reportes y notificaciones > RF10: notificaciones son privadas y se pueden marcar como leídas  725ms
+npm notice run sistema-gestion-solicitudes-universitarias@1.0.0 npx
+npm notice run 'prisma' migrate deploy
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "sgtest", schema "public" at "127.0.0.1:5433"
+
+1 migration found in prisma/migrations
+
+
+No pending migrations to apply.
+ ✓ tests/backend/solicitudes.test.ts (19 tests) 3172ms
+ ✓ tests/backend/auth-usuarios-reportes.test.ts (11 tests) 1604ms
+   ✓ Autenticación, RBAC y seguridad > RF01: las contraseñas se almacenan como hash seguro  391ms
 
  Test Files  2 passed (2)
-      Tests  31 passed (31)
-   Start at  02:49:49
-   Duration  19.17s (transform 332ms, setup 168ms, collect 448ms, tests 14.13s, environment 0ms, prepare 191ms)
+      Tests  30 passed (30)
+   Start at  15:22:35
+   Duration  11.19s (transform 347ms, setup 176ms, collect 411ms, tests 4.78s, environment 0ms, prepare 133ms)
 

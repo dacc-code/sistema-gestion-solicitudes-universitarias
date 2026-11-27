@@ -34,8 +34,8 @@
 | Cuatro roles | `ROLES` en `src/lib/rbac.ts`, seed | Prueba de matriz; login de los 4 roles | COMPLETADO |
 | Mínimo seis clases principales | 8 entidades | `docs/diagramas/clases.mmd` y `prisma/schema.prisma` | COMPLETADO |
 | Mínimo cinco módulos | 7 módulos | Estructura `src/modules/` | COMPLETADO |
-| Base de datos relacional | SQLite + Prisma | Migración `prisma/migrations/...`, FK e índices | COMPLETADO |
-| Autenticación y control por roles | Sesión firmada + RBAC | HTTP 401/403; pruebas | COMPLETADO |
+| Base de datos relacional | PostgreSQL en Supabase + Prisma | Migración `prisma/migrations/...`, FK e índices en remoto | COMPLETADO |
+| Autenticación y control por roles | Supabase Auth + RBAC | Login admin/estudiante 200 en producción; HTTP 401/403 | COMPLETADO |
 | Ciclo de vida implementado | `estados.ts` | Diagrama + pruebas + HTTP | COMPLETADO |
 | Repositorio Git | https://github.com/dacc-code/sistema-gestion-solicitudes-universitarias | `git remote -v`, `gh repo view` | COMPLETADO: repositorio público, sin credenciales |
 | Despliegue en Vercel | Proyecto `sistema-gestion-solicitudes-universitarias` | `vercel --prod --yes` y `vercel curl`: login 200, reporte 200 con 7 solicitudes | COMPLETADO |

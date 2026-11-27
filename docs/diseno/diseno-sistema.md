@@ -2,7 +2,7 @@
 
 ## Arquitectura seleccionada
 
-Aplicación web monolítica modular con **Next.js 15 (App Router)**, TypeScript estricto y Tailwind CSS. La capa de presentación usa componentes React y Server Components; la capa HTTP expone route handlers en `src/app/api`; la capa de dominio concentra reglas en `src/modules/*/service.ts`; la persistencia usa Prisma sobre SQLite. Diagrama editable: `docs/diagramas/arquitectura.mmd`.
+Aplicación web monolítica modular con **Next.js 15 (App Router)**, TypeScript estricto y Tailwind CSS. La capa de presentación usa componentes React y Server Components; la capa HTTP expone route handlers en `src/app/api`; la capa de dominio concentra reglas en `src/modules/*/service.ts`; la persistencia usa Prisma sobre PostgreSQL en Supabase. Diagrama editable: `docs/diagramas/arquitectura.mmd`.
 
 ### Justificación de tecnologías
 
@@ -32,7 +32,7 @@ Aplicación web monolítica modular con **Next.js 15 (App Router)**, TypeScript 
 
 ## Diseño de base de datos
 
-8 tablas: `roles`, `usuarios`, `categorias`, `solicitudes`, `asignaciones`, `historial_solicitudes`, `observaciones`, `notificaciones`. Todas con clave primaria; las relaciones usan claves foráneas y se crean índices sobre los campos de filtrado más frecuentes. SQLite no soporta enums en Prisma, por lo que los valores controlados se validan con Zod y se almacenan como texto. El esquema completo está en `prisma/schema.prisma` y el diagrama ER en `docs/diagramas/entidad-relacion.mmd`.
+8 tablas: `roles`, `usuarios`, `categorias`, `solicitudes`, `asignaciones`, `historial_solicitudes`, `observaciones`, `notificaciones`. Todas con clave primaria; las relaciones usan claves foráneas y se crean índices sobre los campos de filtrado más frecuentes. Los valores controlados se validan con Zod y se almacenan como texto por compatibilidad con el esquema existente. El esquema completo está en `prisma/schema.prisma` y el diagrama ER en `docs/diagramas/entidad-relacion.mmd`.
 
 La información histórica se conserva porque:
 - las asignaciones antiguas se desactivan (`activa=false`) en lugar de borrarse;

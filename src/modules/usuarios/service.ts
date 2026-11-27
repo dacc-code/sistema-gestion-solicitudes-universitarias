@@ -1,5 +1,6 @@
 import { Prisma } from "@prisma/client";
-import { hashPassword } from "@/lib/auth";
+import bcrypt from "bcryptjs";
+import { actualizarCuentaAuth, crearCuentaAuth } from "@/lib/supabase/admin";
 import { prisma } from "@/lib/db";
 import { badRequest, conflict, forbidden, notFound } from "@/lib/errors";
 import type { Actor, Page, PublicUser, Rol } from "@/types";
@@ -82,12 +83,19 @@ export async function crearUsuario(
   const role = await roleByName(d.rol);
   const existente = await prisma.usuario.findUnique({ where: { email: d.email } });
   if (existente) throw conflict("Ya existe un usuario con ese correo", "EMAIL_DUPLICADO");
+  const authId = await crearCuentaAuth({
+    email: d.email,
+    password: d.password,
+    nombre: d.nombre,
+    apellido: d.apellido,
+  });
   const user = await prisma.usuario.create({
     data: {
+      ...(authId ? { id: authId } : {}),
       nombre: d.nombre,
       apellido: d.apellido,
       email: d.email,
-      passwordHash: await hashPassword(d.password),
+      passwordHash: authId ? "" : await bcrypt.hash(d.password, 10),
       activo: d.activo,
       roleId: role.id,
     },
@@ -135,6 +143,13 @@ export async function actualizarUsuario(
     }
   }
 
+  await actualizarCuentaAuth(id, {
+    ...(d.email ? { email: d.email } : {}),
+    ...(d.password ? { password: d.password } : {}),
+    ...(d.nombre ? { nombre: d.nombre } : {}),
+    ...(d.apellido ? { apellido: d.apellido } : {}),
+  });
+
   const actualizado = await prisma.usuario.update({
     where: { id },
     data: {
@@ -143,7 +158,7 @@ export async function actualizarUsuario(
       ...(d.email ? { email: d.email } : {}),
       ...(role ? { roleId: role.id } : {}),
       ...(d.activo !== undefined ? { activo: d.activo } : {}),
-      ...(d.password ? { passwordHash: await hashPassword(d.password) } : {}),
+      ...(d.password && !process.env.SUPABASE_SERVICE_ROLE_KEY ? { passwordHash: await bcrypt.hash(d.password, 10) } : {}),
     },
     include: incluir,
   });
@@ -177,12 +192,19 @@ export async function registroPublicoEstudiante(
   const role = await roleByName("ESTUDIANTE");
   const existente = await prisma.usuario.findUnique({ where: { email: d.email } });
   if (existente) throw conflict("Ya existe un usuario con ese correo", "EMAIL_DUPLICADO");
+  const authId = await crearCuentaAuth({
+    email: d.email,
+    password: d.password,
+    nombre: d.nombre,
+    apellido: d.apellido,
+  });
   const user = await prisma.usuario.create({
     data: {
+      ...(authId ? { id: authId } : {}),
       nombre: d.nombre,
       apellido: d.apellido,
       email: d.email,
-      passwordHash: await hashPassword(d.password),
+      passwordHash: authId ? "" : await bcrypt.hash(d.password, 10),
       roleId: role.id,
       activo: true,
     },

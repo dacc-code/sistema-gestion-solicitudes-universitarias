@@ -23,9 +23,9 @@ flowchart TB
         MAQ[Máquina de estados]
         RBAC[Matriz de permisos]
         VAL[Esquemas Zod]
-        SES[Sesión firmada HS256 + bcrypt]
+        SES[Supabase Auth + RBAC]
     end
-    DB[(SQLite / Prisma ORM)]
+    DB[(PostgreSQL Supabase / Prisma)]
 
     NAV --> Next
     D --> SVC

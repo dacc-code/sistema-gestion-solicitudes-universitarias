@@ -4,7 +4,7 @@ Aplicación web académica para centralizar solicitudes universitarias: registro
 
 ## Tecnologías
 
-Next.js 15 (App Router) · React 19 · TypeScript estricto · Tailwind CSS · Prisma 6 + SQLite · Zod · bcryptjs · jose · Vitest · Recharts · Git.
+Next.js 15 (App Router) · React 19 · TypeScript estricto · Tailwind CSS · Prisma 6 + PostgreSQL (Supabase) · Supabase Auth · Zod · Vitest · Recharts · Git.
 
 Justificación completa en `docs/diseno/diseno-sistema.md`; contrato HTTP en `docs/diseno/api-contract.md`.
 
@@ -19,10 +19,9 @@ Justificación completa en `docs/diseno/diseno-sistema.md`; contrato HTTP en `do
 ```bash
 cd ~/Documentos/Sistema-Gestion-Solicitudes-Universitarias
 cp .env.example .env
-# Edite AUTH_SECRET. Para generar uno: openssl rand -base64 32
-npm install
-npx prisma migrate deploy        # aplica prisma/migrations
-npm run db:seed                 # roles, usuarios, categorías y solicitudes demo
+# Configure DATABASE_URL, DIRECT_URL, NEXT_PUBLIC_SUPABASE_URL,
+# NEXT_PUBLIC_SUPABASE_ANON_KEY y SUPABASE_SERVICE_ROLE_KEY
+npm install                 # roles, usuarios, categorías y solicitudes demo
 npm run dev                     # http://localhost:3000
 ```
 
@@ -103,7 +102,7 @@ public/                  Recursos estáticos
 
 ## Seguridad y configuración
 
-Ninguna credencial está codificada. `.env` está ignorado por Git; use `.env.example` como plantilla. La cookie de sesión es httpOnly, sameSite=lax y se marca `secure` cuando la petición llega por HTTPS. Las contraseñas se almacenan con bcrypt y la sesión se firma con HS256 usando `AUTH_SECRET`.
+Ninguna credencial está codificada. `.env` y `secrets/` están ignorados por Git; use `.env.example` como plantilla. Supabase Auth gestiona contraseñas y sesión mediante cookies `@supabase/ssr`; la confirmación por email está desactivada en el proyecto remoto. La contraseña de la base se guardó en `secrets/supabase-db-password.txt`.
 
 Repositorio: https://github.com/dacc-code/sistema-gestion-solicitudes-universitarias (público). No se subieron credenciales: `.env`, `.env.local` y `.vercel` están ignorados.
 
@@ -114,6 +113,6 @@ URL de producción: https://sistema-gestion-solicitudes-univers.vercel.app
 
 Desplegado con `vercel --prod --yes` desde esta carpeta. Variables configuradas en Production/Preview/Development: `AUTH_SECRET` (secreto aleatorio) y `DATABASE_URL=file:/tmp/sg-universitaria.db`.
 
-**Limitación de la demo:** en Vercel (serverless) SQLite se inicializa automáticamente en `/tmp` con esquema y datos de demostración, pero **los datos se reinician** cuando se recicla la instancia. Para persistencia real, configure una URL de PostgreSQL compatible con Prisma y cambie el proveedor en `prisma/schema.prisma`.
+La conexión a Supabase usa el Transaction pooler (`aws-2-us-east-1.pooler.supabase.com:6543`) con `pgbouncer=true` y `connection_limit=1`, adecuado para Vercel serverless.
 
 El proyecto tiene activada la **protección de despliegue de Vercel**: para acceder desde la CLI use `vercel curl <url>`; si desea acceso público sin autenticación de Vercel, desactive esa protección en el dashboard del proyecto.

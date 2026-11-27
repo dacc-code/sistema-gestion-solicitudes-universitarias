@@ -35,9 +35,9 @@ Un sistema centralizado permite estandarizar el ciclo de vida de cada solicitud,
 
 ### Alcance y límites
 
-**Alcance:** aplicación web local con persistencia SQLite, autenticación, permisos por rol, siete módulos funcionales, reglas de negocio en servidor, notificaciones internas, reportes con gráficos, documentación UML y pruebas.
+**Alcance:** aplicación web con persistencia PostgreSQL en Supabase (xrdhgopgkpqompsmvwam), autenticación, permisos por rol, siete módulos funcionales, reglas de negocio en servidor, notificaciones internas, reportes con gráficos, documentación UML y pruebas.
 
-**Límites:** sin envío de correo (opcional en el documento), sin SMS, sin pasarelas de pago, sin despliegue externo, sin control de SLAs ni soporte multicampus. SQLite es suficiente para el alcance académico; se documenta la ruta de migración a PostgreSQL.
+**Límites:** sin envío de correo (opcional en el documento), sin SMS, sin pasarelas de pago, sin correo transaccional, sin control de SLAs ni soporte multicampus. Supabase aporta la base relacional y la autenticación.
 
 ### Actores
 
@@ -58,7 +58,7 @@ Detalle en `docs/planificacion/plan-proyecto.md`. Los nombres de los tres integr
 
 ### Riesgos y mitigación
 
-Los riesgos (cambio de alcance, pérdida de datos, permisos incompletos, complejidad de estados, dependencias externas, disponibilidad del equipo y límites de SQLite) y sus mitigaciones están en `docs/planificacion/plan-proyecto.md`.
+Los riesgos (cambio de alcance, pérdida de datos, permisos incompletos, complejidad de estados, dependencias externas, disponibilidad del equipo y conectividad del pooler) y sus mitigaciones están en `docs/planificacion/plan-proyecto.md`.
 
 ---
 
@@ -70,7 +70,7 @@ Los once requisitos funcionales del documento están implementados y trazados en
 
 ### Requisitos no funcionales
 
-Seguridad (bcrypt + sesión firmada + RBAC), usabilidad (panel por rol, filtros, estados visuales), integridad (FK, transacciones, reglas centralizadas), disponibilidad (sin servicios de pago), mantenibilidad (módulos y capas) y rendimiento (índices, paginación, `groupBy`).
+Seguridad (Supabase Auth + RBAC), usabilidad (panel por rol, filtros, estados visuales), integridad (FK, transacciones, reglas centralizadas), disponibilidad (sin servicios de pago), mantenibilidad (módulos y capas) y rendimiento (índices, paginación, `groupBy`).
 
 ### Reglas de negocio
 
@@ -94,7 +94,7 @@ Implementadas en `src/modules/solicitudes/estados.ts` y en los servicios; ver `d
 
 ### Arquitectura y justificación
 
-Monolito modular Next.js 15 con App Router: presentación (React/Tailwind), HTTP (route handlers), dominio (servicios + máquina de estados + RBAC + Zod) y persistencia (Prisma/SQLite). Justificación completa en `docs/diseno/diseno-sistema.md`; diagrama en `docs/diagramas/arquitectura.mmd`.
+Monolito modular Next.js 15 con App Router: presentación (React/Tailwind), HTTP (route handlers), dominio (servicios + máquina de estados + RBAC + Zod) y persistencia (Prisma/PostgreSQL en Supabase). Justificación completa en `docs/diseno/diseno-sistema.md`; diagrama en `docs/diagramas/arquitectura.mmd`.
 
 ### Componentes y responsabilidades
 
@@ -118,7 +118,7 @@ Seis prototipos implementados: panel por rol, listado filtrable, detalle con acc
 
 ### Tecnologías
 
-Next.js 15, React 19, TypeScript estricto, Tailwind CSS, Prisma 6 + SQLite, Zod, bcryptjs, jose, Vitest, Recharts, Git. Contrato HTTP documentado en `docs/diseno/api-contract.md`.
+Next.js 15, React 19, TypeScript estricto, Tailwind CSS, Prisma 6 + PostgreSQL (Supabase), Supabase Auth, Zod, Vitest, Recharts, Git. Contrato HTTP documentado en `docs/diseno/api-contract.md`.
 
 ### Módulos implementados y funcionamiento
 
@@ -126,11 +126,11 @@ Autenticación y usuarios; categorías; registro de solicitudes; asignación y a
 
 ### Seguridad
 
-Contraseñas hasheadas con bcrypt; sesión JWT HS256 en cookie httpOnly/sameSite con expiración de 7 días; verificación del usuario activo en BD en cada petición; matriz RBAC en `src/lib/rbac.ts`; validación con Zod en servidor; aislamiento de datos por `solicitanteId` o asignación activa; protección de rutas en layout y API; sin credenciales en el código (`.env.example`).
+Supabase Auth gestiona contraseñas y sesión con cookies `@supabase/ssr`; la confirmación por email está desactivada; verificación del usuario activo en BD en cada petición; matriz RBAC en `src/lib/rbac.ts`; validación con Zod en servidor; aislamiento de datos por `solicitanteId` o asignación activa; protección de rutas en layout y API; sin credenciales en el código (`.env.example`).
 
 ### Evidencias y resultados
 
-- `npm test`: **31/31** pruebas correctas.
+- `npm test`: **30/30** pruebas correctas sobre Postgres (Docker de pruebas).
 - `python3 scripts/verificacion_http.py`: **25/25** comprobaciones correctas sobre la app en ejecución.
 - `npm run lint`, `npx tsc --noEmit`, `npm run build`: correctos.
 - Registros en `evidencias/`; detalle en `docs/pruebas/resultados-pruebas.md`.
@@ -155,7 +155,7 @@ Aplicación web que centraliza el ciclo de vida de las solicitudes universitaria
 | RF01–RF11 | Implementados y trazados |
 | Seis clases mínimas | 8 entidades + servicios |
 | Cinco módulos mínimos | 7 módulos |
-| BD relacional | SQLite con Prisma, FK e índices |
+| BD relacional | PostgreSQL en Supabase con Prisma, FK e índices |
 | Ciclo de vida | 7 estados con transiciones validadas |
 | Correo opcional | No implementado; notificaciones internas sí |
 | Pruebas y evidencia | 31 pruebas + 25 comprobaciones HTTP |
@@ -174,7 +174,7 @@ Todos los comandos de calidad ejecutados terminaron sin errores. No se afirma co
 
 https://github.com/dacc-code/sistema-gestion-solicitudes-universitarias
 
-Despliegue realizado con Vercel CLI en el equipo `dacc-codes-projects`, proyecto `sistema-gestion-solicitudes-universitarias`, URL de producción: https://sistema-gestion-solicitudes-univers.vercel.app. La base SQLite se inicializa de forma efímera en `/tmp`; los datos se reinician al reciclar la instancia. Para persistencia real se requiere una base PostgreSQL externa (documentado en README).
+Despliegue realizado con Vercel CLI en el equipo `dacc-codes-projects`, proyecto `sistema-gestion-solicitudes-universitarias`, URL de producción: https://sistema-gestion-solicitudes-univers.vercel.app. La base es PostgreSQL en Supabase (proyecto `xrdhgopgkpqompsmvwam`), conectada mediante Transaction pooler; la confirmación por email está desactivada y el login fue verificado en producción con los cuatro roles de demostración.
 
 ### Manual de instalación
 
