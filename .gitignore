@@ -16,3 +16,6 @@ next-env.d.ts
 .DS_Store
 .vercel
 .env*
+
+docs/ENTREGABLES.docx
+docs/ENTREGABLES.md

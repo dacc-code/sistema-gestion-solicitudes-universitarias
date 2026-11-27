@@ -95,7 +95,6 @@ public/                  Recursos estáticos
 
 ## Documentación
 
-- Entregables completos (una sola documento, con los tres integrantes): `docs/ENTREGABLES.md` y `docs/ENTREGABLES.docx`.
 - Informe final: `docs/INFORME_FINAL.md` y `docs/INFORME_FINAL.docx`.
 - Matriz de cumplimiento: `docs/MATRIZ_CUMPLIMIENTO.md`.
 - Trazabilidad: `docs/requisitos/matriz-trazabilidad.md`.

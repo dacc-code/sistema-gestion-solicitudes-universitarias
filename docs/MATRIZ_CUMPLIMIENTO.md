@@ -43,10 +43,9 @@
 | Diagramas acordes al sistema | 7 archivos Mermaid | Revisión contra código y rutas | COMPLETADO |
 | Documento original conservado | `docs/requisitos/Proyecto Final Ingenieria de Software.docx` | Copia sin modificar del archivo en Descargas | COMPLETADO |
 | Informe Word | `docs/INFORME_FINAL.docx` | Generado desde el informe en Markdown | COMPLETADO |
-| Documento único con todos los entregables | `docs/ENTREGABLES.md` y `docs/ENTREGABLES.docx` | Cubre entregas 1–5, datos del equipo y condiciones técnicas | COMPLETADO |
 | Envío de correo electrónico | No implementado | El documento lo define como opcional | N/A |
 | Pruebas E2E con navegador (Playwright) | No ejecutadas | Se sustituyeron por 25 comprobaciones HTTP reales sobre páginas y API; documentado en resultados | PARCIAL |
-| Nombres de integrantes | `docs/ENTREGABLES.md`, informe y plan | Dickson Carrillo, Gabriela Calderon, Angel Garrido | COMPLETADO |
+| Nombres de integrantes | Informe y plan | Dickson Carrillo, Gabriela Calderon, Angel Garrido | COMPLETADO |
 | Enlace al repositorio público | https://github.com/dacc-code/sistema-gestion-solicitudes-universitarias | `gh repo view` | COMPLETADO |
 
 ## Criterios principales del solicitante
